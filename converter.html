@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수련섬 · 네일팁 쉐입 변환기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="converter.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">SURYON ISLA · SHAPE CONVERTER</div>
+      <h1>네일팁 쉐입 변환기</h1>
+      <p>기존에 갖고 있던 호수를 넣으면 가로폭 기준으로 다른 쉐입의 추천 호수를 맞춰드려요.</p>
+    </header>
+
+    <!-- 1. 기준 쉐입 & 목표 쉐입 -->
+    <section class="card">
+      <div class="section-header-row">
+        <div class="section-title">1. 기준 쉐입 (가진 팁)</div>
+        <span class="selected-shape-pill" id="sourceShapeBadge">숏라운드</span>
+      </div>
+      <div id="sourceShapeSelector"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-header-row">
+        <div class="section-title">2. 바꿀 목표 쉐입</div>
+        <span class="selected-shape-pill" id="targetShapeBadge">오발</span>
+      </div>
+      <div id="targetShapeSelector"></div>
+    </section>
+
+    <!-- 2. 기존 호수 입력 -->
+    <section class="card">
+      <div class="section-header-row">
+        <div class="section-title">3. 기존 호수 입력 (예: 3 또는 5)</div>
+        <label class="toggle-wrap" for="sameHandsToggle">
+          <input type="checkbox" id="sameHandsToggle" checked />
+          <span class="toggle-slider"></span>
+          <span>왼손·오른손 같아요</span>
+        </label>
+      </div>
+
+      <div class="hands-input-grid">
+        <div class="hand-panel" id="leftHandPanel">
+          <div class="hand-panel-title">LEFT (왼손)</div>
+          <div class="finger-inputs" id="leftInputs"></div>
+        </div>
+
+        <div class="hand-panel" id="rightHandPanel">
+          <div class="hand-panel-title">RIGHT (오른손)</div>
+          <div class="finger-inputs" id="rightInputs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 변환 결과 미리보기 -->
+    <section class="card preview-card is-hidden" id="previewSection">
+      <div class="section-header-row">
+        <div class="section-title">4. 변환 추천 미리보기</div>
+        <button type="button" class="btn-copy" id="copyBtn">결과 복사</button>
+      </div>
+
+      <p class="ambiguous-notice" id="ambiguousNotice" role="note"></p>
+
+      <div class="hands-visual">
+        <div class="hand-stage">
+          <div class="stage-label">LEFT (왼손)</div>
+          <div class="fingers-visual" id="leftVisual"></div>
+          <div class="summary-line" id="leftSummary">- - - - -</div>
+        </div>
+
+        <div class="hand-stage">
+          <div class="stage-label">RIGHT (오른손)</div>
+          <div class="fingers-visual" id="rightVisual"></div>
+          <div class="summary-line" id="rightSummary">- - - - -</div>
+        </div>
+      </div>
+
+      <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="sizeData.js"></script>
+  <script src="converter.js"></script>
+</body>
+</html>
